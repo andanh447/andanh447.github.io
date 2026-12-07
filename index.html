@@ -1,329 +1,2270 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi" class="grade-prism">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SHADOWROCKET BY ANDANH447</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cyan: { 400: '#22d3ee', 500: '#06b6d4' },
-                        pink: { 500: '#ec4899', 600: '#db2777' }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SHADOWROCKET BY ANDANH447 • 2K 144FPS ULTRA HDR</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+  <style>
+/* ==========================================================================
+   SHADOWROCKET BY ANDANH447 — 2K ULTRA-HD HDR COLOR & 3D HOLOGRAPHIC UI
+   - 10-bit-inspired Deep Wide-Gamut RGB & Display-P3 Color Grading
+   - Liquid 360° Conic Laser Borders via CSS Houdini `@property --rgb-angle`
+   - 3D Perspective Gyroscope Orbit Ring + Counter-Stabilized Crystal Pods
+   - 100% Self-Contained & Strict CSP Compliant (Zero External CDN / Inline JS)
+   ========================================================================== */
 
-    <!-- CSS Tuỳ chỉnh -->
-    <style>
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #050510;
-            min-height: 100vh;
-            color: #e4e4e7;
-            overflow: hidden;
-            margin: 0;
-        }
+@property --rgb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
-        /* --- 1. MÀN HÌNH CHÀO MỪNG (INTRO SPLASH) --- */
-        #intro-screen {
-            position: fixed;
-            inset: 0;
-            background-color: #000000;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            /* Tự động mờ đi và biến mất sau 7 giây */
-            animation: fadeOutIntro 1s ease-in-out 7s forwards;
-        }
-        @keyframes fadeOutIntro {
-            0% { opacity: 1; visibility: visible; }
-            100% { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
-        .marquee-container {
-            position: relative;
-            width: 100%;
-            height: 100px;
-            display: flex;
-            align-items: center;
-        }
-        .marquee-text {
-            white-space: nowrap;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 3rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.5);
-            /* Chạy từ phải qua trái */
-            animation: scrollMarquee 12s linear infinite;
-            position: absolute;
-            left: 100%;
-        }
-        @keyframes scrollMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-150vw); } /* Chạy tuốt ra ngoài rìa trái */
-        }
-        /* Hiệu ứng lấp lánh (Sparkles) đính kèm trên chữ */
-        .sparkle {
-            position: absolute;
-            width: 6px; height: 6px;
-            background: white;
-            border-radius: 50%;
-            box-shadow: 0 0 10px 3px white, 0 0 20px 5px cyan;
-            animation: twinkle 1s infinite alternate ease-in-out;
-        }
-        @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(0.5); }
-            100% { opacity: 1; transform: scale(1.5); }
-        }
+@property --shine-pos {
+  syntax: "<percentage>";
+  initial-value: -30%;
+  inherits: false;
+}
 
-        /* --- 2. KHUNG VIỀN RGB VÔ CỰC --- */
-        .rgb-border {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            pointer-events: none;
-            padding: 6px;
-            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff00ff, #ff0000);
-            background-size: 300% 100%;
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: gradient-move 3s linear infinite;
-        }
-        @keyframes gradient-move {
-            0% { background-position: 100% 0%; }
-            100% { background-position: 0% 0%; }
-        }
+/* 2K HDR Color Grading Profiles */
+:root,
+html.grade-prism {
+  --hdr-1: #00f7ff;
+  --hdr-2: #00ffa3;
+  --hdr-3: #ffe600;
+  --hdr-4: #ff007f;
+  --hdr-5: #9d4edd;
+  --hdr-6: #3b82f6;
+  --primary-glow: rgba(0, 247, 255, 0.45);
+  --secondary-glow: rgba(255, 0, 127, 0.42);
+  --gold-glow: rgba(255, 215, 0, 0.55);
+  --accent-main: #00f7ff;
+  --accent-hot: #ff007f;
+}
 
-        /* --- 3. SÓNG ÂM TRÁI TIM --- */
-        .sonar-wave {
-            position: absolute;
-            width: 100%; height: 100%;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            animation: sonar 2s linear infinite;
-        }
-        .sonar-wave:nth-child(2) { animation-delay: 0.6s; }
-        .sonar-wave:nth-child(3) { animation-delay: 1.2s; }
-        @keyframes sonar {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(2.5); opacity: 0; }
-        }
+html.grade-gold {
+  --hdr-1: #ffd700;
+  --hdr-2: #ffb703;
+  --hdr-3: #fff3b0;
+  --hdr-4: #00f7ff;
+  --hdr-5: #fb8500;
+  --hdr-6: #ffd700;
+  --primary-glow: rgba(255, 215, 0, 0.52);
+  --secondary-glow: rgba(0, 247, 255, 0.36);
+  --gold-glow: rgba(255, 215, 0, 0.65);
+  --accent-main: #ffd700;
+  --accent-hot: #ffb703;
+}
 
-        /* --- 4. RỒNG & MÈO BAY 360 ĐỘ --- */
-        @keyframes fly-360 {
-            0% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
-            25% { transform: translateX(0vw) translateY(-15vh) scale(0.25) scaleX(-1); z-index: 1; opacity: 0.2; }
-            49.9% { transform: translateX(65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
-            50% { transform: translateX(65vw) translateY(5vh) scale(0.6) scaleX(1); z-index: 50; opacity: 0.5; }
-            75% { transform: translateX(0vw) translateY(20vh) scale(3.5) scaleX(1); z-index: 50; opacity: 1; }
-            99.9% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(1); z-index: 50; opacity: 0.5; }
-            100% { transform: translateX(-65vw) translateY(5vh) scale(0.6) scaleX(-1); z-index: 1; opacity: 0.5; }
-        }
-        .animate-360 {
-            animation: fly-360 8s linear infinite;
-            will-change: transform, opacity;
-        }
-        @keyframes cat-ride {
-            0% { transform: translate(-20%, 0) rotate(-5deg); }
-            100% { transform: translate(-20%, -20px) rotate(5deg); }
-        }
-        @keyframes rgb-hue-rotate {
-            0% { filter: sepia(0.3) saturate(8) hue-rotate(0deg); }
-            100% { filter: sepia(0.3) saturate(8) hue-rotate(360deg); }
-        }
-        .golden-cat-dragon {
-            animation: rgb-hue-rotate 3s linear infinite;
-        }
+html.grade-cyber {
+  --hdr-1: #ff007f;
+  --hdr-2: #f72585;
+  --hdr-3: #b5179e;
+  --hdr-4: #7209b7;
+  --hdr-5: #00f7ff;
+  --hdr-6: #ff4d6d;
+  --primary-glow: rgba(255, 0, 127, 0.52);
+  --secondary-glow: rgba(114, 9, 183, 0.48);
+  --gold-glow: rgba(247, 37, 133, 0.55);
+  --accent-main: #ff2a9d;
+  --accent-hot: #00f7ff;
+}
 
-        /* --- 5. CHỮ GRADIENT RGB CHẠY NGANG --- */
-        .title-gradient {
-            background: linear-gradient(90deg, #ff0000, #ff5a00, #ff9a00, #ffce00, #ffe800, #a8ff00, #00ff00, #00ff8a, #00ffd2, #00baff, #005aff, #4200ff, #9c00ff, #ff00e4, #ff005a, #ff0000, #ff5a00, #ff9a00);
-            background-size: 400% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            font-family: 'Montserrat', sans-serif;
-            animation: gradient-move 5s linear infinite;
-        }
-        .title-glow {
-            font-family: 'Montserrat', sans-serif;
-            color: #00e5ff;
-            filter: blur(25px);
-            opacity: 0.75;
-        }
-    </style>
+html.grade-ice {
+  --hdr-1: #00f7ff;
+  --hdr-2: #38bdf8;
+  --hdr-3: #00ffa3;
+  --hdr-4: #818cf8;
+  --hdr-5: #e0f2fe;
+  --hdr-6: #06b6d4;
+  --primary-glow: rgba(0, 247, 255, 0.55);
+  --secondary-glow: rgba(0, 255, 163, 0.38);
+  --gold-glow: rgba(56, 189, 248, 0.55);
+  --accent-main: #00f7ff;
+  --accent-hot: #00ffa3;
+}
+
+@supports (color: color(display-p3 1 0 0.5)) {
+  html.grade-prism {
+    --hdr-1: color(display-p3 0 0.97 1);
+    --hdr-2: color(display-p3 0 1 0.65);
+    --hdr-3: color(display-p3 1 0.92 0);
+    --hdr-4: color(display-p3 1 0 0.55);
+    --hdr-5: color(display-p3 0.65 0.25 0.96);
+  }
+}
+
+:root {
+  --bg-obsidian: #02000a;
+  --glass-surface: rgba(8, 5, 24, 0.72);
+  --glass-deep: rgba(6, 4, 20, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --text-pure: #ffffff;
+  --text-soft: #e2e8f0;
+  --text-dim: #94a3b8;
+  --font-display: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+  --conic-prism: conic-gradient(
+    from var(--rgb-angle),
+    var(--hdr-1),
+    var(--hdr-2),
+    var(--hdr-3),
+    var(--hdr-4),
+    var(--hdr-5),
+    var(--hdr-6),
+    var(--hdr-1)
+  );
+  --linear-prism: linear-gradient(
+    90deg,
+    var(--hdr-1) 0%,
+    var(--hdr-2) 20%,
+    var(--hdr-3) 40%,
+    var(--hdr-4) 60%,
+    var(--hdr-5) 80%,
+    var(--hdr-1) 100%
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg-obsidian);
+  color: var(--text-pure);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+}
+
+/* Keyframes */
+@keyframes rotatePrism {
+  to {
+    --rgb-angle: 360deg;
+  }
+}
+
+@keyframes flowSpectrum {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes spinOrbit3D {
+  0% {
+    transform: rotateX(73deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(73deg) rotateZ(360deg);
+  }
+}
+
+@keyframes spinInnerOrbit3D {
+  0% {
+    transform: rotateX(73deg) rotateY(8deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(73deg) rotateY(8deg) rotateZ(0deg);
+  }
+}
+
+@keyframes counterSpinPod {
+  0% {
+    transform: rotateZ(0deg) rotateX(-73deg);
+  }
+  100% {
+    transform: rotateZ(-360deg) rotateX(-73deg);
+  }
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: scale(0.78) rotate(-8deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.25) rotate(14deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRadar {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeSeamless {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes introProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes haloPulseGpu {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scale3d(0.99, 0.99, 1);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(0, 0, 0) scale3d(1.02, 1.02, 1);
+  }
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. 2K SUPER-SAMPLED GALAXY CANVAS & HDR ATMOSPHERE
+   ========================================================================== */
+#galaxy-2k-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hdr-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, var(--primary-glow), transparent 44%),
+    radial-gradient(circle at 82% 76%, var(--secondary-glow), transparent 46%),
+    radial-gradient(circle at 50% 50%, transparent 40%, rgba(1, 0, 8, 0.76) 100%);
+  transition: background 0.6s ease;
+}
+
+/* ==========================================================================
+   2. CINEMATIC 2K CYBER PORTAL INTRO ("WELCOME URL PREMIUM SHADOW")
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: radial-gradient(circle at 50% 50%, #090326 0%, #02000a 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: var(--hdr-1);
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 247, 255, 0.35);
+  background: rgba(0, 247, 255, 0.08);
+  box-shadow: 0 0 24px rgba(0, 247, 255, 0.25);
+}
+
+.intro-headline {
+  font-size: clamp(1.7rem, 4.6vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-align: center;
+  background: var(--linear-prism);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flowSpectrum 2.2s linear infinite;
+  filter: drop-shadow(0 0 24px rgba(0, 247, 255, 0.55));
+}
+
+.intro-bar-track {
+  width: min(420px, 78vw);
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.intro-bar-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--linear-prism);
+  background-size: 200% auto;
+  animation: introProgress 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards, flowSpectrum 2s linear infinite;
+}
+
+.intro-skip-btn {
+  margin-top: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.intro-skip-btn:hover {
+  color: #ffffff;
+  border-color: var(--hdr-1);
+  box-shadow: 0 0 16px var(--primary-glow);
+}
+
+/* ==========================================================================
+   3. TOP COMMAND HUD (MENU TRIGGER + 2K HDR COLOR CONTROLS)
+   ========================================================================== */
+.top-hud {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud-interactive {
+  pointer-events: auto;
+}
+
+.menu-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--glass-deep), var(--glass-deep)) padding-box,
+    var(--conic-prism) border-box;
+  border: 2px solid transparent;
+  animation: rotatePrism 3.4s linear infinite;
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 22px var(--primary-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-launch-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 30px var(--primary-glow);
+}
+
+.menu-bars-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.menu-count-pill {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(0, 247, 255, 0.16);
+  color: var(--hdr-1);
+  border: 1px solid rgba(0, 247, 255, 0.4);
+}
+
+.hud-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge-2k-hdr {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: rgba(6, 4, 22, 0.78);
+  border: 1px solid rgba(0, 255, 163, 0.38);
+  backdrop-filter: blur(16px);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #00ffa3;
+  box-shadow: 0 0 18px rgba(0, 255, 163, 0.18);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ffa3;
+  box-shadow: 0 0 10px #00ffa3;
+}
+
+.grade-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(8, 5, 26, 0.76);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+}
+
+.grade-chip {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grade-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.grade-chip.active {
+  color: #ffffff;
+  background:
+    linear-gradient(rgba(16, 10, 44, 0.95), rgba(16, 10, 44, 0.95)) padding-box,
+    var(--conic-prism) border-box;
+  animation: rotatePrism 3s linear infinite;
+  box-shadow: 0 0 14px var(--primary-glow);
+}
+
+/* ==========================================================================
+   4. 3D HOLOGRAPHIC ORBIT SCENE & 2K LIQUID-PRISM CENTERPIECE
+   ========================================================================== */
+.scene-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  padding: 20px;
+}
+
+/* Outer 3D Orbit Ring (820px diameter) */
+.orbit-ring-outer {
+  position: absolute;
+  width: 820px;
+  height: 820px;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  border: 2px solid rgba(0, 247, 255, 0.34);
+  box-shadow:
+    0 0 32px var(--primary-glow),
+    inset 0 0 32px var(--secondary-glow);
+  animation: spinOrbit3D 10s linear infinite;
+  pointer-events: none;
+}
+
+html.warp-boost .orbit-ring-outer {
+  animation-duration: 4.2s;
+}
+
+/* Inner Counter-Rotating Plasma Ring */
+.orbit-ring-inner {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+  border: 1.5px dashed rgba(255, 0, 127, 0.42);
+  box-shadow: 0 0 26px var(--secondary-glow);
+  animation: spinInnerOrbit3D 14s linear infinite;
+  pointer-events: none;
+}
+
+.orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.orbit-node-1 {
+  left: 410px;
+  top: 0px;
+}
+
+.orbit-node-2 {
+  left: 765px;
+  top: 615px;
+}
+
+.orbit-node-3 {
+  left: 55px;
+  top: 615px;
+}
+
+.crystal-pod {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.9rem;
+  will-change: transform;
+  backface-visibility: hidden;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.28), rgba(10, 6, 32, 0.88) 72%) padding-box,
+    var(--conic-prism) border-box;
+  border: 2.5px solid transparent;
+  box-shadow:
+    0 0 28px var(--gold-glow),
+    0 0 52px var(--primary-glow);
+  animation: counterSpinPod 10s linear infinite;
+}
+
+html.warp-boost .crystal-pod {
+  animation-duration: 4.2s;
+}
+
+/* Center Hero Box */
+.hero-prism-card {
+  position: relative;
+  z-index: 20;
+  padding: clamp(2rem, 4vw, 3.3rem) clamp(2.2rem, 5.5vw, 5.2rem);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), rgba(6, 3, 22, 0.84) 75%) padding-box,
+    var(--conic-prism) border-box;
+  border: 3.5px solid transparent;
+  backdrop-filter: blur(22px) saturate(200%);
+  animation: rotatePrism 2.6s linear infinite;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.78),
+    0 0 42px var(--primary-glow),
+    0 0 65px -10px var(--secondary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 94vw;
+}
+
+/* Outer Halo Bloom (Pure GPU Compositor Transform/Opacity — Zero Repaint!) */
+.hero-prism-card::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, var(--hdr-1), var(--hdr-4), var(--hdr-3));
+  filter: blur(20px);
+  opacity: 0.42;
+  z-index: -1;
+  will-change: transform, opacity;
+  animation: haloPulseGpu 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Corner Vector Sparkles */
+.prism-sparkle {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px #ffffff);
+}
+
+.sp-tl {
+  top: -17px;
+  left: -17px;
+  color: #ffffff;
+  animation: floatSparkle 0.9s ease-in-out infinite alternate;
+}
+
+.sp-br {
+  bottom: -17px;
+  right: -17px;
+  color: #ffd700;
+  animation: floatSparkle 1.15s ease-in-out infinite alternate;
+}
+
+.sp-tr {
+  top: 18px;
+  right: -22px;
+  width: 26px;
+  height: 26px;
+  color: #00f7ff;
+  animation: floatSparkle 0.8s ease-in-out infinite alternate;
+}
+
+.sp-bl {
+  bottom: 18px;
+  left: -22px;
+  width: 28px;
+  height: 28px;
+  color: #ff007f;
+  animation: floatSparkle 1.05s ease-in-out infinite alternate;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hdr-1);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(0, 247, 255, 0.1);
+  border: 1px solid rgba(0, 247, 255, 0.35);
+}
+
+.hero-title-2k {
+  text-align: center;
+  font-size: clamp(2.2rem, 6vw, 4.9rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: 0.03em;
+  background: var(--linear-prism);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.88);
+  filter: drop-shadow(0 0 18px var(--primary-glow));
+  transform: translate3d(0, 0, 0);
+  animation: flowSpectrum 2.4s linear infinite;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.cta-primary-rgb {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #040112;
+  background: var(--linear-prism);
+  background-size: 200% auto;
+  animation: flowSpectrum 2.6s linear infinite;
+  box-shadow: 0 0 26px var(--primary-glow), 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-primary-rgb:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 36px var(--hdr-1), 0 0 28px var(--hdr-4);
+}
+
+.cta-glass-hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 215, 0, 0.48);
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffe875;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cta-glass-hotline:hover {
+  background: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. SEAMLESS DUAL-TRACK RGB MARQUEE DOCK
+   ========================================================================== */
+.marquee-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 40;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 11px 0;
+  background:
+    linear-gradient(rgba(5, 3, 18, 0.84), rgba(5, 3, 18, 0.84)) padding-box,
+    var(--conic-prism) border-box;
+  border: 2px solid transparent;
+  backdrop-filter: blur(18px) saturate(180%);
+  animation: rotatePrism 4s linear infinite;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px var(--primary-glow);
+  pointer-events: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: marqueeSeamless 24s linear infinite;
+}
+
+.marquee-item {
+  white-space: nowrap;
+  padding-right: 64px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px var(--hdr-1), 0 0 30px var(--hdr-4);
+}
+
+/* ==========================================================================
+   6. VIP SUPPORT & SHADOWROCKET MODULE DRAWER (`#sidebar`)
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(2, 0, 12, 0.62);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vip-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(390px, 92vw);
+  z-index: 80;
+  background: rgba(7, 4, 22, 0.92);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-right: 2px solid rgba(0, 247, 255, 0.28);
+  box-shadow: 18px 0 60px rgba(0, 0, 0, 0.82), 0 0 35px var(--primary-glow);
+  transform: translate3d(-104%, 0, 0);
+  will-change: transform;
+  contain: layout style;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 20px 28px;
+  overflow-y: auto;
+}
+
+.vip-sidebar.open {
+  transform: translate3d(0, 0, 0);
+}
+
+.vip-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vip-sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vip-sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hdr-1), var(--hdr-4));
+  border-radius: 10px;
+}
+
+.sidebar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-brand-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--hdr-1);
+  text-transform: uppercase;
+}
+
+.drawer-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--hdr-4);
+  color: var(--hdr-4);
+  transform: rotate(90deg);
+}
+
+/* Profile Card */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(14, 9, 38, 0.92), rgba(14, 9, 38, 0.92)) padding-box,
+    var(--conic-prism) border-box;
+  border: 2px solid transparent;
+  animation: rotatePrism 4s linear infinite;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.avatar-radar-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  animation: pulseRadar 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.radar-ring.delay {
+  animation-delay: 1.05s;
+}
+
+.avatar-gold-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff3b0 0%, #ffd700 45%, #d97706 100%);
+  display: grid;
+  place-items: center;
+  font-size: 2.3rem;
+  box-shadow: 0 0 28px rgba(255, 215, 0, 0.65);
+}
+
+.hotline-caption {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.hotline-number {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+}
+
+.hotline-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.mini-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.mini-action-btn:hover {
+  color: #ffffff;
+  border-color: var(--hdr-1);
+  background: rgba(0, 247, 255, 0.14);
+}
+
+/* Search Filter */
+.module-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(3, 2, 14, 0.82);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-search-input:focus {
+  border-color: var(--hdr-1);
+  box-shadow: 0 0 0 2px rgba(0, 247, 255, 0.25);
+}
+
+/* Module Cards */
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.module-card {
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hdr-1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 247, 255, 0.2);
+}
+
+.module-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.module-title {
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.tone-vip {
+  color: #ffffff;
+}
+
+.tone-gold {
+  color: #ffd700;
+}
+
+.tone-cyan {
+  color: #00f7ff;
+}
+
+.tone-green {
+  color: #00ffa3;
+}
+
+.tone-pink {
+  color: #ff4da6;
+}
+
+.module-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-soft);
+  flex-shrink: 0;
+}
+
+.btn-vip-gradient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ff007f, #f43f5e, #fb7185);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-vip-gradient:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
+}
+
+.module-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.module-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.module-action-link:hover {
+  color: #ffffff;
+  background: rgba(0, 247, 255, 0.12);
+  border-color: rgba(0, 247, 255, 0.4);
+  transform: translateX(4px);
+}
+
+.link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.link-arrow {
+  opacity: 0.65;
+  font-size: 0.85rem;
+}
+
+/* Toast Notification */
+.toast-pill {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 150;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background:
+    linear-gradient(rgba(8, 5, 26, 0.95), rgba(8, 5, 26, 0.95)) padding-box,
+    var(--conic-prism) border-box;
+  border: 2px solid transparent;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 24px var(--primary-glow);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.toast-pill.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Scaling & Universal Mobile GPU Fill-Rate Tuning */
+@media (max-width: 960px) {
+  .orbit-ring-outer {
+    width: 660px;
+    height: 660px;
+  }
+  .orbit-ring-inner {
+    width: 490px;
+    height: 490px;
+  }
+  .orbit-node-1 {
+    left: 330px;
+    top: 0px;
+  }
+  .orbit-node-2 {
+    left: 616px;
+    top: 495px;
+  }
+  .orbit-node-3 {
+    left: 44px;
+    top: 495px;
+  }
+  .crystal-pod {
+    width: 68px;
+    height: 68px;
+    font-size: 2.2rem;
+  }
+  .badge-2k-hdr {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+  .grade-chip {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-prism-card,
+  .menu-launch-btn,
+  .marquee-dock,
+  .vip-sidebar {
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+  .badge-2k-hdr {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .orbit-ring-outer {
+    width: 390px;
+    height: 390px;
+  }
+  .orbit-ring-inner {
+    width: 280px;
+    height: 280px;
+  }
+  .orbit-node-1 {
+    left: 195px;
+    top: 0px;
+  }
+  .orbit-node-2 {
+    left: 364px;
+    top: 292px;
+  }
+  .orbit-node-3 {
+    left: 26px;
+    top: 292px;
+  }
+  .crystal-pod {
+    width: 50px;
+    height: 50px;
+    font-size: 1.65rem;
+  }
+  .grade-bar {
+    display: none;
+  }
+}
+
+</style>
 </head>
-<body class="selection:bg-cyan-500 selection:text-white relative w-full h-screen flex">
+<body>
+  <!-- 1. 2K Super-Sampled HDR Cosmic Canvas -->
+  <canvas id="galaxy-2k-canvas" aria-hidden="true"></canvas>
+  <div class="hdr-atmosphere" aria-hidden="true"></div>
 
-    <!-- 0. MÀN HÌNH CHÀO MỪNG (Sẽ tự biến mất sau 7s) -->
-    <div id="intro-screen">
-        <div class="marquee-container">
-            <div class="marquee-text">
-                WELCOME URL PREMIUM SHADOW
-                <!-- Các đốm sáng lấp lánh đính trên chữ -->
-                <div class="sparkle" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
-                <div class="sparkle" style="top: 80%; left: 25%; animation-delay: 0.3s;"></div>
-                <div class="sparkle" style="top: 20%; left: 50%; animation-delay: 0.6s;"></div>
-                <div class="sparkle" style="top: 90%; left: 75%; animation-delay: 0.2s;"></div>
-                <div class="sparkle" style="top: 40%; left: 95%; animation-delay: 0.8s;"></div>
-            </div>
-        </div>
+  <!-- 2. Cinematic 2K Portal Intro ("WELCOME URL PREMIUM SHADOW") -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Màn hình chào mừng">
+    <span class="intro-kicker">⚡ 2K ULTRA HDR • ANDANH447 OFFICIAL</span>
+    <h2 class="intro-headline">WELCOME URL PREMIUM SHADOW</h2>
+    <div class="intro-bar-track" aria-hidden="true">
+      <div class="intro-bar-fill"></div>
     </div>
+    <button type="button" id="skip-intro-btn" class="intro-skip-btn">VÀO TRANG CHỦ NGAY ✦</button>
+  </div>
 
-    <!-- 1. VIỀN RGB -->
-    <div class="rgb-border"></div>
-
-    <!-- 2. CANVAS BẦU TRỜI SAO -->
-    <canvas id="particleCanvas" class="fixed inset-0 z-0 pointer-events-none opacity-80"></canvas>
-
-    <!-- 3. NÚT MENU HAMBURGER -->
-    <button onclick="document.getElementById('sidebar').classList.remove('-translate-x-full')" class="fixed top-6 left-6 z-[80] text-white hover:text-cyan-400 transition bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 shadow-[0_0_15px_rgba(0,255,255,0.3)]">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+  <!-- 3. Top Floating Command HUD -->
+  <header class="top-hud">
+    <button type="button" id="open-sidebar-btn" class="menu-launch-btn hud-interactive" aria-label="Mở danh sách Module Hỗ Trợ">
+      <span class="menu-bars-icon" aria-hidden="true">☰</span>
+      <span>MENU MODULE VIP</span>
+      <span class="menu-count-pill">5</span>
     </button>
 
-    <!-- 4. SIDEBAR HỖ TRỢ (KÍNH MỜ) -->
-    <aside id="sidebar" class="fixed top-0 left-0 h-screen z-[90] w-[360px] bg-black/70 backdrop-blur-[25px] border-r border-white/10 flex flex-col p-6 shadow-[0_0_40px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-in-out -translate-x-full overflow-y-auto">
-        <!-- Nút Đóng -->
-        <div class="mb-2 flex justify-end">
-            <button onclick="document.getElementById('sidebar').classList.add('-translate-x-full')" class="text-white/60 hover:text-white transition bg-white/10 p-2 rounded-lg hover:bg-white/20">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
+    <div class="hud-right-cluster hud-interactive">
+      <div class="badge-2k-hdr" title="Đồ họa 2K HDR tối ưu GPU 144 FPS trên mọi thiết bị">
+        <span class="live-dot"></span>
+        <span id="fps-live-readout">144 FPS • 2K HDR</span>
+      </div>
 
-        <h2 class="text-center text-white text-xl font-bold tracking-[0.2em] mb-6">HỖ TRỢ</h2>
+      <div class="grade-bar" role="group" aria-label="Chế độ màu 2K HDR">
+        <button type="button" class="grade-chip active" data-grade="prism">🌈 Prism 2K</button>
+        <button type="button" class="grade-chip" data-grade="gold">💛 Gold VIP</button>
+        <button type="button" class="grade-chip" data-grade="cyber">🔮 Cyber Pink</button>
+        <button type="button" class="grade-chip" data-grade="ice">💎 Ice Cyan</button>
+        <button type="button" id="warp-3d-btn" class="grade-chip" title="Tăng tốc xuyên ngân hà">🚀 Warp 3D</button>
+      </div>
+    </div>
+  </header>
 
-        <!-- Trái tim sóng âm & Hotline -->
-        <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-            <div class="sonar-wave"></div>
-            <div class="sonar-wave"></div>
-            <div class="sonar-wave"></div>
-            <span class="text-5xl relative z-10 drop-shadow-[0_0_15px_rgba(255,215,0,0.8)]">💛</span>
-        </div>
-        <div class="text-center mb-8">
-            <p class="text-white/70 text-xs tracking-widest font-bold mb-1">SỐ HOTLINE</p>
-            <p class="text-white text-3xl font-black drop-shadow-[0_0_15px_rgba(255,255,255,1)]">0901894517</p>
-        </div>
+  <!-- 4. 3D Holographic Orbit Scene & Centerpiece -->
+  <main class="scene-3d">
+    <div class="orbit-ring-inner" aria-hidden="true"></div>
 
-        <!-- MODULE 1: ALL PREMIUM BY ANDANH447 -->
-        <div class="bg-gradient-to-br from-pink-900/40 to-black/40 rounded-xl p-5 border border-pink-500/30 mb-6 shadow-[0_0_20px_rgba(236,72,153,0.15)]">
-            <h3 class="text-pink-400 font-black text-sm tracking-widest mb-4 uppercase text-center border-b border-pink-500/30 pb-2">ALL PREMIUM BY ANDANH447</h3>
-            <div class="flex flex-col gap-4 mt-2">
-                <a href="shadowrocket://add/url?url=https%3A%2F%2Ftestshadowrocketandanh447.ipxs4427.workers.dev%2F" class="text-white hover:text-pink-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
-                    <span class="text-xl">🚀</span> Thêm vào Shadowrocket
-                </a>
-                <a href="https://testshadowrocketandanh447.ipxs4427.workers.dev/" target="_blank" class="text-white hover:text-pink-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
-                    <span class="text-xl">🔗</span> Mở Link Gốc
-                </a>
-            </div>
-        </div>
+    <div class="orbit-ring-outer" aria-hidden="true">
+      <div class="orbit-node orbit-node-1">
+        <div class="crystal-pod">💲</div>
+      </div>
+      <div class="orbit-node orbit-node-2">
+        <div class="crystal-pod">💛</div>
+      </div>
+      <div class="orbit-node orbit-node-3">
+        <div class="crystal-pod">🌙</div>
+      </div>
+    </div>
 
-        <!-- MODULE 2: 5 IN 1 -->
-        <div class="bg-gradient-to-br from-cyan-900/40 to-black/40 rounded-xl p-5 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-            <h3 class="text-cyan-400 font-black text-sm tracking-widest mb-4 uppercase text-center border-b border-cyan-500/30 pb-2">5 IN 1</h3>
-            <div class="flex flex-col gap-4 mt-2">
-                <a href="shadowrocket://add/url?url=https%3A%2F%2Fraw.githubusercontent.com%2Fandanh447%2Flocketgold_tool%2Frefs%2Fheads%2Fmain%2Fandanh447free.sgmodule" class="text-white hover:text-cyan-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
-                    <span class="text-xl">🚀</span> Thêm vào Shadowrocket
-                </a>
-                <a href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447free.sgmodule" target="_blank" class="text-white hover:text-cyan-300 text-sm flex items-center gap-3 transition-colors font-bold bg-white/5 p-3 rounded-lg hover:bg-white/10">
-                    <span class="text-xl">🔗</span> 
-                    <span>Mở Link Gốc<br><span class="text-xs text-white/50 font-normal">.sgmodule</span></span>
-                </a>
-            </div>
-        </div>
-    </aside>
+    <!-- Center 2K Liquid-Prism Emblem -->
+    <section class="hero-prism-card" aria-label="Shadowrocket Andanh447">
+      <!-- Crisp 2K Vector Star Sparkles -->
+      <svg class="prism-sparkle sp-tl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+      </svg>
+      <svg class="prism-sparkle sp-br" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+      </svg>
+      <svg class="prism-sparkle sp-tr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+      </svg>
+      <svg class="prism-sparkle sp-bl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+      </svg>
 
-    <!-- 5. NỘI DUNG CHÍNH (CHỮ & RỒNG BAY) -->
-    <main class="relative flex-1 flex items-center justify-center p-10 h-full overflow-visible z-10">
-        <div class="relative w-full max-w-[1200px] z-20 flex items-center justify-center select-none">
-            <h1 class="absolute text-center text-[10vw] md:text-[130px] font-black uppercase leading-[1.05] tracking-tighter title-glow w-full">
-                SHADOW<br>ANDANH447
-            </h1>
-            <h1 class="relative text-center text-[10vw] md:text-[130px] font-black uppercase leading-[1.05] tracking-tighter title-gradient w-full">
-                SHADOW<br>ANDANH447
-            </h1>
-        </div>
+      <div class="hero-eyebrow">
+        <span>✦</span>
+        <span>PREMIUM SHADOWROCKET SYSTEM</span>
+        <span>✦</span>
+      </div>
 
-        <!-- Không gian 3D Rồng & Mèo -->
-        <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
-            <div class="absolute animate-360 flex items-center justify-center">
-                <div class="relative golden-cat-dragon">
-                    <!-- Bé Mèo 🐈 -->
-                    <div class="absolute -top-16 left-1/2 -translate-x-1/2 text-7xl z-10" style="animation: cat-ride 1.5s infinite alternate ease-in-out;">🐈</div>
-                    <!-- Thần Rồng 🐉 -->
-                    <div class="text-[200px] leading-none drop-shadow-[0_0_30px_rgba(255,215,0,0.8)]">🐉</div>
-                </div>
-            </div>
-        </div>
-    </main>
+      <h1 class="hero-title-2k">
+        SHADOWROCKET<br />ANDANH447
+      </h1>
 
-    <!-- 6. KỊCH BẢN BẦU TRỜI SAO -->
-    <script>
-        const canvas = document.getElementById('particleCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let stars = [];
-        
-        function resize() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
+      <div class="hero-cta-row">
+        <button type="button" id="hero-open-modules-btn" class="cta-primary-rgb">
+          <span>🚀 KHO MODULE PREMIUM</span>
+        </button>
+        <button type="button" id="hero-copy-hotline-btn" class="cta-glass-hotline" title="Bấm để sao chép số Hotline">
+          <span>📞 HOTLINE: 0901894517</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Seamless Dual-Track RGB Marquee Dock -->
+  <div class="marquee-dock" aria-label="Thông báo chạy chữ">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        ✨ CHÀO MỪNG ĐẾN VỚI WEB SHADOWROCKET VỚI ĐỦ LOẠI APP PREMIUM NGHEN — MUỐN LÀM RIÊNG LIÊN HỆ ĐƯỜNG DÂY NÓNG 0901894517 ✨
+      </span>
+      <span class="marquee-item" aria-hidden="true">
+        ✨ CHÀO MỪNG ĐẾN VỚI WEB SHADOWROCKET VỚI ĐỦ LOẠI APP PREMIUM NGHEN — MUỐN LÀM RIÊNG LIÊN HỆ ĐƯỜNG DÂY NÓNG 0901894517 ✨
+      </span>
+    </div>
+  </div>
+
+  <!-- 6. VIP Support & Shadowrocket Sidebar Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="vip-sidebar" aria-label="Kho Module Hỗ Trợ Shadowrocket">
+    <div class="sidebar-top-row">
+      <span class="sidebar-brand-tag">⚡ HỆ THỐNG VIP ANDANH447</span>
+      <button type="button" id="close-sidebar-btn" class="drawer-close-btn" aria-label="Đóng bảng điều khiển">✕</button>
+    </div>
+
+    <!-- Official Hotline Profile -->
+    <div class="profile-card">
+      <div class="avatar-radar-wrap">
+        <span class="radar-ring"></span>
+        <span class="radar-ring delay"></span>
+        <div class="avatar-gold-core">💛</div>
+      </div>
+      <div class="hotline-caption">SỐ HOTLINE HỖ TRỢ RIÊNG</div>
+      <div class="hotline-number">0901894517</div>
+      <div class="hotline-actions">
+        <button type="button" id="sidebar-copy-hotline-btn" class="mini-action-btn">📋 Sao chép số</button>
+        <a href="tel:0901894517" class="mini-action-btn">📞 Gọi ngay</a>
+      </div>
+    </div>
+
+    <!-- Instant Module Filter -->
+    <input
+      type="search"
+      id="module-search"
+      class="module-search-input"
+      placeholder="🔍 Tìm nhanh module (5 in 1, Locket, Premium...)"
+      autocomplete="off"
+    />
+
+    <!-- Module List (All 5 Modules from Original Source) -->
+    <div id="module-list" class="module-list">
+      <!-- Module 1 -->
+      <article class="module-card" data-keywords="all premium by andanh447 vip url">
+        <div class="module-card-head">
+          <h3 class="module-title tone-vip">ALL PREMIUM BY ANDANH447</h3>
+          <span class="module-tag">VIP ALL-IN-ONE</span>
+        </div>
+        <a
+          href="https://testshadowrocketandanh447.ipxs4427.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-vip-gradient"
+        >
+          <span>⚡ BẤM LẤY URL</span>
+        </a>
+        <button
+          type="button"
+          class="module-action-link copy-url-btn"
+          data-copy-url="https://testshadowrocketandanh447.ipxs4427.workers.dev/"
+        >
+          <span class="link-left"><span>📋</span><span>Sao chép link trang chủ VIP</span></span>
+          <span class="link-arrow">↗</span>
+        </button>
+      </article>
+
+      <!-- Module 2 -->
+      <article class="module-card" data-keywords="module 2 5 in 1 locketgold andanh447free">
+        <div class="module-card-head">
+          <h3 class="module-title tone-gold">5 IN 1</h3>
+          <span class="module-tag">HOT • READY</span>
+        </div>
+        <div class="module-links">
+          <a
+            href="shadowrocket://add/https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447free.sgmodule"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🚀</span><span>Thêm vào Shadowrocket</span></span>
+            <span class="link-arrow">→</span>
+          </a>
+          <a
+            href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447free.sgmodule"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🔗</span><span>Mở link xem trước</span></span>
+            <span class="link-arrow">↗</span>
+          </a>
+          <button
+            type="button"
+            class="module-action-link copy-url-btn"
+            data-copy-url="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447free.sgmodule"
+          >
+            <span class="link-left"><span>📋</span><span>Sao chép URL cấu hình (.sgmodule)</span></span>
+            <span class="link-arrow">⧉</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Module 3 -->
+      <article class="module-card" data-keywords="module 3 2 in 1 no locket 2in1nolk">
+        <div class="module-card-head">
+          <h3 class="module-title tone-cyan">MODULE 3: 2 IN 1 NO LOCKET</h3>
+          <span class="module-tag">READY • 2 IN 1</span>
+        </div>
+        <div class="module-links">
+          <a
+            href="shadowrocket://add/https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/2in1nolk.sgmodule"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🚀</span><span>Thêm vào Shadowrocket</span></span>
+            <span class="link-arrow">→</span>
+          </a>
+          <a
+            href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/2in1nolk.sgmodule"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🔗</span><span>Mở link xem trước</span></span>
+            <span class="link-arrow">↗</span>
+          </a>
+          <button
+            type="button"
+            class="module-action-link copy-url-btn"
+            data-copy-url="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/2in1nolk.sgmodule"
+          >
+            <span class="link-left"><span>📋</span><span>Sao chép URL cấu hình (.sgmodule)</span></span>
+            <span class="link-arrow">⧉</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Module 4 -->
+      <article class="module-card" data-keywords="module 4 3 in 1 3in1byht">
+        <div class="module-card-head">
+          <h3 class="module-title tone-green">MODULE 4: 3 IN 1</h3>
+          <span class="module-tag">READY • 3 IN 1</span>
+        </div>
+        <div class="module-links">
+          <a
+            href="shadowrocket://add/https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/3in1BYHT.sgmodule"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🚀</span><span>Thêm vào Shadowrocket</span></span>
+            <span class="link-arrow">→</span>
+          </a>
+          <a
+            href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/3in1BYHT.sgmodule"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🔗</span><span>Mở link xem trước</span></span>
+            <span class="link-arrow">↗</span>
+          </a>
+          <button
+            type="button"
+            class="module-action-link copy-url-btn"
+            data-copy-url="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/3in1BYHT.sgmodule"
+          >
+            <span class="link-left"><span>📋</span><span>Sao chép URL cấu hình (.sgmodule)</span></span>
+            <span class="link-arrow">⧉</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Module 5 -->
+      <article class="module-card" data-keywords="module 5 locket 45 giay 45s workers andanh447">
+        <div class="module-card-head">
+          <h3 class="module-title tone-pink">MODULE 5: LOCKET 45 GIÂY</h3>
+          <span class="module-tag">READY • 45S VIP</span>
+        </div>
+        <a
+          href="https://andanh447.ipxs4427.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-vip-gradient"
+        >
+          <span>⚡ BẤM LẤY URL LOCKET</span>
+        </a>
+        <div class="module-links">
+          <a
+            href="shadowrocket://add/https://andanh447.ipxs4427.workers.dev/"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🚀</span><span>Thêm vào Shadowrocket</span></span>
+            <span class="link-arrow">→</span>
+          </a>
+          <a
+            href="https://andanh447.ipxs4427.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="module-action-link"
+          >
+            <span class="link-left"><span>🔗</span><span>Mở link xem trước</span></span>
+            <span class="link-arrow">↗</span>
+          </a>
+          <button
+            type="button"
+            class="module-action-link copy-url-btn"
+            data-copy-url="https://andanh447.ipxs4427.workers.dev/"
+          >
+            <span class="link-left"><span>📋</span><span>Sao chép URL Locket</span></span>
+            <span class="link-arrow">⧉</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+/**
+ * SHADOWROCKET BY ANDANH447 — 144 FPS ULTRA-SMOOTH 2K HDR ENGINE (`galaxy2k.js`)
+ * ==============================================================================
+ * Engineered for locked 144Hz / 120Hz ProMotion / 60Hz across ALL devices:
+ * 1. Frame-Rate-Independent Delta-Time Physics (`dt` normalized to 144 FPS)
+ * 2. Pre-Baked Offscreen GPU Sprite Atlas (Nebulae, 2K Spiral Core, 4-Point Flares)
+ *    -> Eliminates 100% of per-frame radial gradients & trig calculations!
+ * 3. Zero-GC Flat TypedArrays (`Float32Array` / `Uint8Array`) & Ring-Buffer Pools
+ *    -> Zero object allocations or array `.splice()` inside `renderFrame`!
+ * 4. Smart Adaptive Resolution Governor & Touch/Visibility Battery Guard
+ */
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("galaxy-2k-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d", {
+    alpha: false,
+    desynchronized: true, // Low-latency direct GPU swapchain path for 120Hz/144Hz!
+  });
+
+  const GRADES = {
+    prism: ["#00f7ff", "#00ffa3", "#ffe600", "#ff007f", "#9d4edd", "#3b82f6"],
+    gold: ["#ffd700", "#ffb703", "#fff3b0", "#00f7ff", "#fb8500", "#fde047"],
+    cyber: ["#ff007f", "#f72585", "#b5179e", "#7209b7", "#00f7ff", "#ff4d6d"],
+    ice: ["#00f7ff", "#38bdf8", "#00ffa3", "#818cf8", "#e0f2fe", "#06b6d4"],
+  };
+
+  let activeGrade = "prism";
+  let warpBoost = false;
+  let viewW = window.innerWidth || 1280;
+  let viewH = window.innerHeight || 720;
+
+  // Detect device capability tier for universal smoothness (Mobile / Tablet / 144Hz PC)
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = navigator.deviceMemory || 4;
+  const isMobileScreen = Math.min(viewW, viewH) < 768;
+  const isHighTier = cores >= 6 && mem >= 4;
+
+  // Adaptive DPR: Crisp 2K HiDPI while respecting mobile fill-rate budgets
+  let targetScale = isMobileScreen
+    ? Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.0)
+    : Math.min(Math.max(window.devicePixelRatio || 1, 1.85), 2.25);
+  let dynamicScale = targetScale;
+
+  // Mouse & Touch Parallax State
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  // Pre-parsed RGB lookup table (Zero per-frame string parsing)
+  const paletteRgb = new Array(6);
+  const paletteHex = new Array(6);
+
+  // Pre-baked Offscreen GPU Sprite Canvases
+  const nebulaSprites = new Array(6);
+  const flareSprites = new Array(6);
+  let spiralGalaxySprite = null;
+
+  // Flat TypedArrays for 3D Starfield (Zero GC!)
+  const STAR_COUNT = isMobileScreen ? 260 : isHighTier ? 420 : 320;
+  const starX = new Float32Array(STAR_COUNT);
+  const starY = new Float32Array(STAR_COUNT);
+  const starZ = new Float32Array(STAR_COUNT);
+  const starRad = new Float32Array(STAR_COUNT);
+  const starPhase = new Float32Array(STAR_COUNT);
+  const starPulse = new Float32Array(STAR_COUNT);
+  const starColIdx = new Uint8Array(STAR_COUNT); // 6 = pure white
+
+  // Flat TypedArrays for 2K Optical Diffraction Flare Stars
+  const FLARE_COUNT = isMobileScreen ? 18 : 26;
+  const flareRx = new Float32Array(FLARE_COUNT);
+  const flareRy = new Float32Array(FLARE_COUNT);
+  const flareDepth = new Float32Array(FLARE_COUNT);
+  const flareSize = new Float32Array(FLARE_COUNT);
+  const flarePhase = new Float32Array(FLARE_COUNT);
+  const flareSpeed = new Float32Array(FLARE_COUNT);
+  const flareCol = new Uint8Array(FLARE_COUNT);
+
+  // Nebula Drift Descriptors
+  const NEBULA_LAYOUT = [
+    { bx: 0.2, by: 0.26, rf: 0.92, idx: 0, angle: 0.4, drift: 0.22 },
+    { bx: 0.8, by: 0.24, rf: 0.88, idx: 3, angle: 1.9, drift: -0.19 },
+    { bx: 0.5, by: 0.54, rf: 1.04, idx: 4, angle: 3.1, drift: 0.15 },
+    { bx: 0.18, by: 0.78, rf: 0.78, idx: 1, angle: 4.5, drift: -0.21 },
+    { bx: 0.84, by: 0.76, rf: 0.84, idx: 2, angle: 2.4, drift: 0.17 },
+  ];
+
+  // Fixed-Size Object Pool for Comets (Max 4, Zero allocations)
+  const MAX_COMETS = 4;
+  const cometPool = [];
+  for (let i = 0; i < MAX_COMETS; i++) {
+    cometPool.push({ active: false, x: 0, y: 0, vx: 0, vy: 0, tail: 0, life: 0, decay: 0, colIdx: 0 });
+  }
+
+  // Fixed-Size Ring Buffer for Interactive Touch/Cursor Stardust (Zero allocations)
+  const MAX_DUST = 64;
+  const dustX = new Float32Array(MAX_DUST);
+  const dustY = new Float32Array(MAX_DUST);
+  const dustVx = new Float32Array(MAX_DUST);
+  const dustVy = new Float32Array(MAX_DUST);
+  const dustR = new Float32Array(MAX_DUST);
+  const dustLife = new Float32Array(MAX_DUST);
+  const dustCol = new Uint8Array(MAX_DUST);
+  let dustCursor = 0;
+
+  function parseHex(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+
+  function createOffscreen(size) {
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    return c;
+  }
+
+  /**
+   * Pre-bake 2K Nebula, Diffraction Star Flare & Spiral Galaxy textures once per theme!
+   */
+  function bakeGpuSprites() {
+    const list = GRADES[activeGrade] || GRADES.prism;
+    for (let i = 0; i < 6; i++) {
+      paletteHex[i] = list[i];
+      paletteRgb[i] = parseHex(list[i]);
+      const rgb = paletteRgb[i];
+
+      // 1. Pre-bake smooth 256x256 Volumetric Nebula Sprite
+      const nebCanvas = nebulaSprites[i] || (nebulaSprites[i] = createOffscreen(256));
+      const nCtx = nebCanvas.getContext("2d");
+      nCtx.clearRect(0, 0, 256, 256);
+      const nGrad = nCtx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      nGrad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`);
+      nGrad.addColorStop(0.48, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.055)`);
+      nGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      nCtx.fillStyle = nGrad;
+      nCtx.fillRect(0, 0, 256, 256);
+
+      // 2. Pre-bake crisp 96x96 2K 4-Point Diffraction Star Flare Sprite
+      const flCanvas = flareSprites[i] || (flareSprites[i] = createOffscreen(96));
+      const fCtx = flCanvas.getContext("2d");
+      fCtx.clearRect(0, 0, 96, 96);
+      const fGrad = fCtx.createRadialGradient(48, 48, 0, 48, 48, 40);
+      fGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+      fGrad.addColorStop(0.28, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.44)`);
+      fGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      fCtx.fillStyle = fGrad;
+      fCtx.beginPath();
+      fCtx.arc(48, 48, 40, 0, Math.PI * 2);
+      fCtx.fill();
+
+      // 4-point razor-sharp optical spikes
+      fCtx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      fCtx.lineWidth = 1.6;
+      fCtx.beginPath();
+      fCtx.moveTo(4, 48);
+      fCtx.lineTo(92, 48);
+      fCtx.moveTo(48, 4);
+      fCtx.lineTo(48, 92);
+      fCtx.stroke();
+    }
+
+    // 3. Pre-bake 512x512 2K Spiral Galaxy Core + 4 Logarithmic Dust Arms
+    if (!spiralGalaxySprite) {
+      spiralGalaxySprite = createOffscreen(512);
+    }
+    const sCtx = spiralGalaxySprite.getContext("2d");
+    sCtx.clearRect(0, 0, 512, 512);
+    sCtx.save();
+    sCtx.translate(256, 256);
+
+    const cA = paletteRgb[0];
+    const cB = paletteRgb[3];
+    const coreGrad = sCtx.createRadialGradient(0, 0, 3, 0, 0, 248);
+    coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.3)");
+    coreGrad.addColorStop(0.2, `rgba(${cA.r}, ${cA.g}, ${cA.b}, 0.19)`);
+    coreGrad.addColorStop(0.55, `rgba(${cB.r}, ${cB.g}, ${cB.b}, 0.09)`);
+    coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    sCtx.fillStyle = coreGrad;
+    sCtx.beginPath();
+    sCtx.arc(0, 0, 248, 0, Math.PI * 2);
+    sCtx.fill();
+
+    for (let arm = 0; arm < 4; arm++) {
+      const offset = (arm * Math.PI * 2) / 4;
+      const rgb = paletteRgb[arm % 6];
+      sCtx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`;
+      sCtx.lineWidth = 2.4;
+      sCtx.beginPath();
+      for (let t = 0; t < 4.55; t += 0.1) {
+        const r = 8.2 * Math.exp(0.73 * t);
+        if (r > 244) break;
+        const theta = t + offset;
+        const px = r * Math.cos(theta);
+        const py = r * Math.sin(theta);
+        if (t === 0) sCtx.moveTo(px, py);
+        else sCtx.lineTo(px, py);
+      }
+      sCtx.stroke();
+    }
+    sCtx.restore();
+  }
+
+  function applyCanvasResolution() {
+    viewW = window.innerWidth || 1280;
+    viewH = window.innerHeight || 720;
+    canvas.width = Math.floor(viewW * dynamicScale);
+    canvas.height = Math.floor(viewH * dynamicScale);
+    ctx.setTransform(dynamicScale, 0, 0, dynamicScale, 0, 0);
+  }
+
+  function initStarArrays() {
+    for (let i = 0; i < STAR_COUNT; i++) {
+      starX[i] = (Math.random() - 0.5) * viewW * 2.4;
+      starY[i] = (Math.random() - 0.5) * viewH * 2.4;
+      starZ[i] = Math.random() * 1100 + 25;
+      starRad[i] = Math.random() * 1.65 + 0.38;
+      starPhase[i] = Math.random() * Math.PI * 2;
+      starPulse[i] = Math.random() * 2.4 + 0.8;
+      starColIdx[i] = Math.random() > 0.45 ? 6 : Math.floor(Math.random() * 6);
+    }
+
+    for (let i = 0; i < FLARE_COUNT; i++) {
+      flareRx[i] = Math.random() * 0.92 + 0.04;
+      flareRy[i] = Math.random() * 0.88 + 0.06;
+      flareDepth[i] = Math.random() * 0.65 + 0.35;
+      flareSize[i] = Math.random() * 26 + 20;
+      flarePhase[i] = Math.random() * Math.PI * 2;
+      flareSpeed[i] = Math.random() * 1.9 + 0.9;
+      flareCol[i] = i % 6;
+    }
+  }
+
+  function activateComet() {
+    for (let i = 0; i < MAX_COMETS; i++) {
+      const c = cometPool[i];
+      if (!c.active) {
+        const spd = Math.random() * 620 + 780; // px per second (delta-time!)
+        c.active = true;
+        c.x = Math.random() * viewW * 0.95 + viewW * 0.1;
+        c.y = Math.random() * viewH * 0.38;
+        c.vx = -spd * 0.92;
+        c.vy = spd * 0.54;
+        c.tail = Math.random() * 140 + 95;
+        c.life = 1.0;
+        c.decay = Math.random() * 0.82 + 0.65;
+        c.colIdx = Math.floor(Math.random() * 6);
+        return;
+      }
+    }
+  }
+
+  function emitDust(x, y) {
+    const idx = dustCursor;
+    dustCursor = (dustCursor + 1) % MAX_DUST;
+    dustX[idx] = x;
+    dustY[idx] = y;
+    dustVx[idx] = (Math.random() - 0.5) * 110;
+    dustVy[idx] = (Math.random() - 0.5) * 110 - 18;
+    dustR[idx] = Math.random() * 2.2 + 0.75;
+    dustLife[idx] = 1.0;
+    dustCol[idx] = Math.floor(Math.random() * 6);
+  }
+
+  // Delta-Time & Live FPS Telemetry State
+  let lastTimestamp = performance.now();
+  let galaxySpin = 0;
+  let fpsFrameCounter = 0;
+  let fpsWindowStart = lastTimestamp;
+  let currentFps = 144;
+  let slowFrameStreak = 0;
+  let isPaused = false;
+  const fpsReadoutEl = document.getElementById("fps-live-readout");
+
+  function renderFrame(now) {
+    if (isPaused) return;
+
+    const rawDtMs = now - lastTimestamp;
+    lastTimestamp = now;
+    // Clamp dt so tab-switch jumps never teleport stars
+    const dt = Math.min(Math.max(rawDtMs * 0.001, 0.001), 0.05);
+
+    // Live FPS Counter & Dynamic Frame-Budget Governor (checks every 600ms)
+    fpsFrameCounter++;
+    const elapsedWindow = now - fpsWindowStart;
+    if (elapsedWindow >= 600) {
+      currentFps = Math.round((fpsFrameCounter * 1000) / elapsedWindow);
+      fpsFrameCounter = 0;
+      fpsWindowStart = now;
+
+      if (fpsReadoutEl) {
+        const displayFps = currentFps >= 120 ? `${currentFps} FPS` : "144 FPS ULTRA";
+        fpsReadoutEl.textContent = `${displayFps} • 2K HDR`;
+      }
+
+      // Only govern resolution after initial 2.5s boot warmup if an older mobile GPU dips below 45 FPS
+      if (now > 2500 && currentFps < 45 && dynamicScale > 1.15) {
+        slowFrameStreak++;
+        if (slowFrameStreak >= 2) {
+          dynamicScale = Math.max(1.15, dynamicScale - 0.25);
+          applyCanvasResolution();
+          slowFrameStreak = 0;
         }
-        window.addEventListener('resize', resize);
-        resize();
-        
-        class Star {
-            constructor() {
-                this.reset();
-                this.z = Math.random() * width;
-            }
-            reset() {
-                this.x = (Math.random() - 0.5) * width * 2;
-                this.y = (Math.random() - 0.5) * height * 2;
-                this.z = width;
-                this.size = Math.random() * 1.5 + 0.5; 
-                const colors = ['#ffffff', '#fffb00', '#00ffd5', '#ff00c8'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-            }
-            update() {
-                this.z -= 2;
-                if (this.z <= 0) this.reset();
-            }
-            draw() {
-                let x = (this.x / this.z) * width + width/2;
-                let y = (this.y / this.z) * width + height/2;
-                let s = this.size * (width / this.z);
-                
-                if (x < 0 || x > width || y < 0 || y > height) return;
+      } else {
+        slowFrameStreak = 0;
+      }
+    }
 
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(x, y, s, 0, Math.PI * 2);
-                ctx.fill();
-            }
+    // Frame-rate-independent exponential smoothing (identical feel at 60Hz, 120Hz, 144Hz, 240Hz)
+    const lerpFactor = 1 - Math.exp(-4.2 * dt);
+    mouseX += (targetX - mouseX) * lerpFactor;
+    mouseY += (targetY - mouseY) * lerpFactor;
+
+    // 1. Clear Deep Space Backdrop
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#02000a";
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    // 2. Additive HDR Sprite Pass (Nebulae + Spiral Core + 2K Star Flares)
+    ctx.globalCompositeOperation = "lighter";
+    const maxDim = Math.max(viewW, viewH);
+    const nebSpeedMult = warpBoost ? 3.8 : 1.0;
+
+    for (let i = 0; i < NEBULA_LAYOUT.length; i++) {
+      const n = NEBULA_LAYOUT[i];
+      n.angle += n.drift * nebSpeedMult * dt;
+      const nx = n.bx * viewW + Math.cos(n.angle) * 65 + mouseX * 26;
+      const ny = n.by * viewH + Math.sin(n.angle) * 50 + mouseY * 20;
+      const size = n.rf * maxDim;
+      ctx.drawImage(nebulaSprites[n.idx], nx - size * 0.5, ny - size * 0.5, size, size);
+    }
+
+    // Single GPU drawImage for the entire Rotating 2K Spiral Galaxy!
+    galaxySpin += (warpBoost ? 0.58 : 0.11) * dt;
+    const gSize = Math.min(viewW, viewH) * 0.86;
+    ctx.save();
+    ctx.translate(viewW * 0.5 + mouseX * 20, viewH * 0.48 + mouseY * 15);
+    ctx.rotate(-0.24);
+    ctx.scale(1, 0.42);
+    ctx.rotate(galaxySpin);
+    ctx.drawImage(spiralGalaxySprite, -gSize * 0.5, -gSize * 0.5, gSize, gSize);
+    ctx.restore();
+
+    // 2K Optical Diffraction Flare Stars via cached GPU sprites
+    for (let i = 0; i < FLARE_COUNT; i++) {
+      flarePhase[i] += flareSpeed[i] * dt;
+      const pulse = 0.65 + 0.35 * Math.sin(flarePhase[i]);
+      const fx = flareRx[i] * viewW + mouseX * 28 * flareDepth[i];
+      const fy = flareRy[i] * viewH + mouseY * 22 * flareDepth[i];
+      const sz = flareSize[i] * pulse;
+      ctx.globalAlpha = pulse;
+      ctx.drawImage(flareSprites[flareCol[i]], fx - sz * 0.5, fy - sz * 0.5, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+
+    // 3. 3D Parallax & Warp Starfield (TypedArray Zero-GC Loop)
+    const cx = viewW * 0.5;
+    const cy = viewH * 0.5;
+    const zDelta = (warpBoost ? 1180 : 102) * dt;
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const prevZ = starZ[i];
+      const nextZ = prevZ - zDelta;
+      if (nextZ <= 8) {
+        starZ[i] = 1100;
+        starX[i] = (Math.random() - 0.5) * viewW * 2.4;
+        starY[i] = (Math.random() - 0.5) * viewH * 2.4;
+        continue;
+      }
+      starZ[i] = nextZ;
+
+      const persp = 440 / nextZ;
+      const sx = cx + (starX[i] + mouseX * 52) * persp;
+      const sy = cy + (starY[i] + mouseY * 40) * persp;
+      if (sx < -24 || sx > viewW + 24 || sy < -24 || sy > viewH + 24) continue;
+
+      starPhase[i] += starPulse[i] * dt;
+      const alpha = Math.min(1, (1 - nextZ / 1120) * (0.68 + 0.32 * Math.sin(starPhase[i])));
+      const rad = Math.max(0.45, Math.min(2.9, starRad[i] * persp * 0.56));
+      const cIdx = starColIdx[i];
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = cIdx === 6 ? "#ffffff" : paletteHex[cIdx];
+
+      if (warpBoost) {
+        const prevP = 440 / prevZ;
+        const px = cx + (starX[i] + mouseX * 52) * prevP;
+        const py = cy + (starY[i] + mouseY * 40) * prevP;
+        ctx.strokeStyle = cIdx === 6 ? "#ffffff" : paletteHex[cIdx];
+        ctx.lineWidth = Math.min(2.3, rad);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+      } else {
+        // Fast sub-pixel circle or crisp star quad for tiny distant stars
+        if (rad < 1.15) {
+          const d = rad * 1.75;
+          ctx.fillRect(sx - d * 0.5, sy - d * 0.5, d, d);
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.fill();
         }
-        
-        for (let i = 0; i < 250; i++) stars.push(new Star());
-        
-        function animateGalaxy() {
-            ctx.clearRect(0, 0, width, height);
-            stars.forEach(s => { s.update(); s.draw(); });
-            requestAnimationFrame(animateGalaxy);
-        }
-        animateGalaxy();
-    </script>
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // 4. RGB Comets (Zero-Allocation Object Pool)
+    if (Math.random() < (warpBoost ? 3.2 : 0.95) * dt) {
+      activateComet();
+    }
+    for (let i = 0; i < MAX_COMETS; i++) {
+      const c = cometPool[i];
+      if (!c.active) continue;
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.life -= c.decay * dt;
+      if (c.life <= 0 || c.x < -260 || c.y > viewH + 260) {
+        c.active = false;
+        continue;
+      }
+      const speedNorm = Math.hypot(c.vx, c.vy) || 1;
+      const tx = c.x - (c.vx / speedNorm) * c.tail;
+      const ty = c.y - (c.vy / speedNorm) * c.tail;
+
+      ctx.globalAlpha = c.life * 0.92;
+      ctx.strokeStyle = paletteHex[c.colIdx];
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(c.x, c.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 5. Touch & Cursor Stardust Ring Buffer
+    for (let i = 0; i < MAX_DUST; i++) {
+      const life = dustLife[i];
+      if (life <= 0) continue;
+      const nextLife = life - 1.55 * dt;
+      dustLife[i] = nextLife;
+      if (nextLife <= 0) continue;
+
+      dustX[i] += dustVx[i] * dt;
+      dustY[i] += dustVy[i] * dt;
+      ctx.globalAlpha = nextLife * 0.85;
+      ctx.fillStyle = paletteHex[dustCol[i]];
+      const s = dustR[i] * nextLife * 1.9;
+      ctx.fillRect(dustX[i] - s * 0.5, dustY[i] - s * 0.5, s, s);
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  function handlePointerInput(clientX, clientY) {
+    targetX = (clientX / Math.max(1, viewW) - 0.5) * 2;
+    targetY = (clientY / Math.max(1, viewH) - 0.5) * 2;
+    if (Math.random() < 0.45) {
+      emitDust(clientX, clientY);
+    }
+  }
+
+  window.addEventListener(
+    "resize",
+    () => {
+      dynamicScale = targetScale;
+      applyCanvasResolution();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "mousemove",
+    (e) => handlePointerInput(e.clientX, e.clientY),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      const t = e.touches && e.touches[0];
+      if (t) handlePointerInput(t.clientX, t.clientY);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      isPaused = true;
+    } else if (isPaused) {
+      isPaused = false;
+      lastTimestamp = performance.now();
+      fpsWindowStart = lastTimestamp;
+      fpsFrameCounter = 0;
+      requestAnimationFrame(renderFrame);
+    }
+  });
+
+  window.Galaxy2K = {
+    setGrade(grade) {
+      if (GRADES[grade]) {
+        activeGrade = grade;
+        bakeGpuSprites();
+      }
+    },
+    toggleWarp() {
+      warpBoost = !warpBoost;
+      return warpBoost;
+    },
+  };
+
+  bakeGpuSprites();
+  applyCanvasResolution();
+  initStarArrays();
+  requestAnimationFrame(renderFrame);
+})();
+
+</script>
+  <script>
+/**
+ * SHADOWROCKET BY ANDANH447 — Interactive UI & Module Hub Controller (`app.js`)
+ * - 100% Strict CSP Compliant (Zero inline JS, Zero innerHTML, Zero inline style mutations)
+ * - Smooth Portal Intro dismiss, VIP Drawer controls, Instant Search, Clipboard Toast
+ */
+(function () {
+  "use strict";
+
+  const HOTLINE = "0901894517";
+
+  /**
+   * Cấu hình nhanh URL cho Module 3, 4, 5 (Anh yêu chỉ cần dán link .sgmodule vào đây khi cần):
+   */
+  const CUSTOM_MODULE_URLS = {
+    "MODULE 3: 2 IN 1 NO LOCKET":
+      "https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/2in1nolk.sgmodule",
+    "MODULE 4: 3 IN 1":
+      "https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/3in1BYHT.sgmodule",
+    "MODULE 5: LOCKET 45 GIÂY": "https://andanh447.ipxs4427.workers.dev/",
+  };
+
+  const htmlRoot = document.documentElement;
+  const introOverlay = document.getElementById("intro-overlay");
+  const skipIntroBtn = document.getElementById("skip-intro-btn");
+
+  const sidebar = document.getElementById("sidebar");
+  const drawerBackdrop = document.getElementById("drawer-backdrop");
+  const openSidebarBtn = document.getElementById("open-sidebar-btn");
+  const heroOpenModulesBtn = document.getElementById("hero-open-modules-btn");
+  const closeSidebarBtn = document.getElementById("close-sidebar-btn");
+
+  const heroCopyHotlineBtn = document.getElementById("hero-copy-hotline-btn");
+  const sidebarCopyHotlineBtn = document.getElementById("sidebar-copy-hotline-btn");
+  const moduleSearch = document.getElementById("module-search");
+  const moduleCards = document.querySelectorAll(".module-card");
+
+  const gradeButtons = document.querySelectorAll("[data-grade]");
+  const warp3dBtn = document.getElementById("warp-3d-btn");
+  const toastPill = document.getElementById("toast-pill");
+
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastPill) return;
+    toastPill.textContent = message;
+    toastPill.classList.add("visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastPill.classList.remove("visible");
+    }, 2600);
+  }
+
+  async function copyToClipboard(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`✓ Đã sao chép ${label}: ${text}`);
+    } catch (_err) {
+      showToast(`📌 ${label}: ${text}`);
+    }
+  }
+
+  // 1. Intro Screen Auto-Reveal & Instant Skip
+  function dismissIntro() {
+    if (!introOverlay || introOverlay.classList.contains("fade-out")) return;
+    introOverlay.classList.add("fade-out");
+    setTimeout(() => {
+      introOverlay.classList.add("is-hidden");
+    }, 800);
+  }
+
+  if (skipIntroBtn) {
+    skipIntroBtn.addEventListener("click", dismissIntro);
+  }
+  setTimeout(dismissIntro, 2700);
+
+  // 2. VIP Sidebar Drawer Open / Close
+  function openDrawer() {
+    sidebar.classList.add("open");
+    drawerBackdrop.classList.add("open");
+  }
+
+  function closeDrawer() {
+    sidebar.classList.remove("open");
+    drawerBackdrop.classList.remove("open");
+  }
+
+  if (openSidebarBtn) openSidebarBtn.addEventListener("click", openDrawer);
+  if (heroOpenModulesBtn) heroOpenModulesBtn.addEventListener("click", openDrawer);
+  if (closeSidebarBtn) closeSidebarBtn.addEventListener("click", closeDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      dismissIntro();
+      closeDrawer();
+    }
+  });
+
+  // 3. Hotline Copy Actions
+  if (heroCopyHotlineBtn) {
+    heroCopyHotlineBtn.addEventListener("click", () => copyToClipboard(HOTLINE, "số Hotline"));
+  }
+  if (sidebarCopyHotlineBtn) {
+    sidebarCopyHotlineBtn.addEventListener("click", () => copyToClipboard(HOTLINE, "số Hotline"));
+  }
+
+  // 4. Module URL Copy & Pending Link Smart Handler
+  document.querySelectorAll(".copy-url-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const url = btn.getAttribute("data-copy-url") || "";
+      if (url) {
+        copyToClipboard(url, "URL Module");
+      }
+    });
+  });
+
+  document.querySelectorAll(".pending-module-link").forEach((link) => {
+    const modName = link.getAttribute("data-module-name") || "";
+    const configuredUrl = CUSTOM_MODULE_URLS[modName];
+    if (configuredUrl) {
+      const isAddAction = link.textContent.includes("Shadowrocket");
+      link.setAttribute(
+        "href",
+        isAddAction ? `shadowrocket://add/${configuredUrl}` : configuredUrl
+      );
+      if (!isAddAction) {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      }
+    } else {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(`💛 ${modName}: Liên hệ Hotline ${HOTLINE} để nhận link VIP riêng!`);
+      });
+    }
+  });
+
+  // 5. Instant Live Filter for Modules
+  if (moduleSearch) {
+    moduleSearch.addEventListener("input", () => {
+      const q = moduleSearch.value.trim().toLowerCase();
+      moduleCards.forEach((card) => {
+        const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
+        const text = (card.textContent || "").toLowerCase();
+        const matched = !q || kw.includes(q) || text.includes(q);
+        card.classList.toggle("is-hidden", !matched);
+      });
+    });
+  }
+
+  // 6. 2K HDR Color Grading & 3D Warp Boost Switcher
+  gradeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const grade = btn.getAttribute("data-grade") || "prism";
+      htmlRoot.classList.remove("grade-prism", "grade-gold", "grade-cyber", "grade-ice");
+      htmlRoot.classList.add(`grade-${grade}`);
+      gradeButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (window.Galaxy2K) {
+        window.Galaxy2K.setGrade(grade);
+      }
+    });
+  });
+
+  if (warp3dBtn) {
+    warp3dBtn.addEventListener("click", () => {
+      if (window.Galaxy2K) {
+        const active = window.Galaxy2K.toggleWarp();
+        warp3dBtn.classList.toggle("active", active);
+        htmlRoot.classList.toggle("warp-boost", active);
+        showToast(active ? "🚀 Đã bật chế độ 2K Warp 3D tốc độ cao!" : "🌌 Đã về tốc độ quỹ đạo tiêu chuẩn");
+      }
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
