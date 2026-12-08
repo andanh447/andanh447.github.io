@@ -2300,11 +2300,12 @@ html.warp-boost .crystal-pod {
 
   async function tryStartBgm(fromGesture) {
     if (!bgmPlayer || userMutedBgm) return;
-    if (!bgmPlayer.paused) {
+    if (!bgmPlayer.paused && !bgmPlayer.muted) {
       updateBgmUI(true);
       return;
     }
     try {
+      bgmPlayer.muted = false;
       bgmPlayer.volume = 0.65;
       await bgmPlayer.play();
       updateBgmUI(true);
@@ -2317,26 +2318,33 @@ html.warp-boost .crystal-pod {
   }
 
   if (bgmToggleBtn && bgmPlayer) {
+    bgmPlayer.addEventListener("play", () => updateBgmUI(!bgmPlayer.muted));
+    bgmPlayer.addEventListener("pause", () => updateBgmUI(false));
+
     bgmToggleBtn.addEventListener("click", async () => {
-      if (bgmPlayer.paused) {
+      if (bgmPlayer.paused || bgmPlayer.muted) {
         userMutedBgm = false;
         await tryStartBgm(true);
       } else {
         userMutedBgm = true;
         bgmPlayer.pause();
+        bgmPlayer.muted = true;
         updateBgmUI(false);
-        showToast("🔇 Đã tạm tắt nhạc nền");
+        showToast("🔇 Đã tắt nhạc nền");
       }
     });
   }
 
-  // Attempt autoplay immediately & unlock cleanly on first user interaction
+  // Attempt autoplay immediately & unlock cleanly on first non-toggle user interaction
   tryStartBgm(false);
   ["pointerdown", "keydown"].forEach((evName) => {
     window.addEventListener(
       evName,
-      () => {
-        if (!userMutedBgm && bgmPlayer && bgmPlayer.paused) {
+      (e) => {
+        if (e.target && e.target.closest && e.target.closest("#bgm-toggle-btn")) {
+          return;
+        }
+        if (!userMutedBgm && bgmPlayer && (bgmPlayer.paused || bgmPlayer.muted)) {
           tryStartBgm(false);
         }
       },
