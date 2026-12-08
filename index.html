@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self';" />
   <title>SHADOWROCKET BY ANDANH447 • 8K 240FPS ULTRA HDR</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
   <style>
@@ -1807,7 +1804,7 @@ html.warp-boost .crystal-pod {
           <span class="module-tag">READY • 45S VIP</span>
         </div>
         <a
-          href="https://andanh447.ipxs4427.workers.dev/"
+          href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locket45s.sgmodule"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-vip-gradient"
@@ -1816,14 +1813,14 @@ html.warp-boost .crystal-pod {
         </a>
         <div class="module-links">
           <a
-            href="shadowrocket://config/add/https://andanh447.ipxs4427.workers.dev/"
+            href="shadowrocket://config/add/https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locket45s.sgmodule"
             class="module-action-link"
           >
             <span class="link-left"><span>🚀</span><span>Thêm vào Config (Cấu hình)</span></span>
             <span class="link-arrow">→</span>
           </a>
           <a
-            href="https://andanh447.ipxs4427.workers.dev/"
+            href="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locket45s.sgmodule"
             target="_blank"
             rel="noopener noreferrer"
             class="module-action-link"
@@ -1834,7 +1831,7 @@ html.warp-boost .crystal-pod {
           <button
             type="button"
             class="module-action-link copy-url-btn"
-            data-copy-url="https://andanh447.ipxs4427.workers.dev/"
+            data-copy-url="https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locket45s.sgmodule"
           >
             <span class="link-left"><span>📋</span><span>Sao chép URL Locket</span></span>
             <span class="link-arrow">⧉</span>
@@ -2425,32 +2422,6 @@ html.warp-boost .crystal-pod {
 (function () {
   "use strict";
 
-  // Security Layer 1: Anti-Clickjacking Frame-Busting & Right-Click Protection
-  try {
-    if (window.top !== window.self) {
-      window.top.location = window.self.location;
-    }
-  } catch (_err) {
-    // Cross-origin frame protection fallback
-  }
-
-  document.addEventListener("contextmenu", (e) => {
-    if (e.target && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
-      e.preventDefault();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    const key = (e.key || "").toLowerCase();
-    if (
-      e.key === "F12" ||
-      ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
-      ((e.ctrlKey || e.metaKey) && key === "u")
-    ) {
-      e.preventDefault();
-    }
-  });
-
   const HOTLINE = "0901894517";
 
   /**
@@ -2535,10 +2506,9 @@ html.warp-boost .crystal-pod {
     });
   }
 
-  // Attempt autoplay immediately on load & unlock cleanly on ANY first interaction (desktop + mobile)
+  // Attempt autoplay immediately & unlock cleanly on first non-toggle user interaction
   tryStartBgm(false);
-  document.addEventListener("DOMContentLoaded", () => tryStartBgm(false), { once: true });
-  ["pointerdown", "touchstart", "click", "keydown"].forEach((evName) => {
+  ["pointerdown", "keydown"].forEach((evName) => {
     window.addEventListener(
       evName,
       (e) => {
