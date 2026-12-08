@@ -6,6 +6,14 @@
   <title>SHADOWROCKET BY ANDANH447 • 2K 144FPS ULTRA HDR</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
   <style>
+/* ==========================================================================
+   SHADOWROCKET BY ANDANH447 — 2K ULTRA-HD HDR COLOR & 3D HOLOGRAPHIC UI
+   - 10-bit-inspired Deep Wide-Gamut RGB & Display-P3 Color Grading
+   - Liquid 360° Conic Laser Borders via CSS Houdini `@property --rgb-angle`
+   - 3D Perspective Gyroscope Orbit Ring + Counter-Stabilized Crystal Pods
+   - 100% Self-Contained & Strict CSP Compliant (Zero External CDN / Inline JS)
+   ========================================================================== */
+
 @property --rgb-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -181,6 +189,25 @@ body {
   }
   100% {
     transform: rotateZ(-360deg) rotateX(-73deg);
+  }
+}
+
+@keyframes spinHaloOrbit3D {
+  0% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
   }
 }
 
@@ -375,6 +402,7 @@ body {
 }
 
 .menu-launch-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -386,14 +414,25 @@ body {
   font-weight: 800;
   letter-spacing: 0.04em;
   cursor: pointer;
-  background:
-    linear-gradient(var(--glass-deep), var(--glass-deep)) padding-box,
-    var(--conic-prism) border-box;
-  border: 2px solid transparent;
-  animation: rotatePrism 3.4s linear infinite;
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 22px var(--primary-glow);
+  background: rgba(4, 2, 18, 0.22);
+  border: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px var(--primary-glow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-launch-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--conic-prism);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotatePrism 3.4s linear infinite;
+  pointer-events: none;
 }
 
 .menu-launch-btn:hover {
@@ -423,15 +462,87 @@ body {
   justify-content: flex-end;
 }
 
+.music-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: rgba(4, 2, 18, 0.22);
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 14px var(--primary-glow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.music-pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--conic-prism);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotatePrism 4s linear infinite;
+  pointer-events: none;
+}
+
+.music-pill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px var(--primary-glow);
+}
+
+.music-pill-btn.is-playing {
+  box-shadow: 0 0 22px rgba(0, 255, 163, 0.45);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars span {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--hdr-1);
+  transform: scaleY(0.35);
+  transform-origin: bottom;
+}
+
+.music-pill-btn.is-playing .eq-bars span:nth-child(1) {
+  animation: eqBounce 0.55s ease-in-out infinite;
+}
+
+.music-pill-btn.is-playing .eq-bars span:nth-child(2) {
+  background: var(--hdr-4);
+  animation: eqBounce 0.42s ease-in-out 0.15s infinite;
+}
+
+.music-pill-btn.is-playing .eq-bars span:nth-child(3) {
+  background: var(--hdr-2);
+  animation: eqBounce 0.62s ease-in-out 0.25s infinite;
+}
+
 .badge-2k-hdr {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 7px 13px;
   border-radius: 12px;
-  background: rgba(6, 4, 22, 0.78);
+  background: rgba(6, 4, 22, 0.34);
   border: 1px solid rgba(0, 255, 163, 0.38);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(6px);
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.07em;
@@ -453,9 +564,9 @@ body {
   gap: 5px;
   padding: 5px;
   border-radius: 13px;
-  background: rgba(8, 5, 26, 0.76);
+  background: rgba(8, 5, 26, 0.32);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(6px);
 }
 
 .grade-chip {
@@ -500,57 +611,55 @@ body {
   padding: 20px;
 }
 
-/* Vòng quỹ đạo ngoài cùng (Vòng lớn nhất) */
+/* Outer 3D Orbit Ring (820px diameter) */
 .orbit-ring-outer {
   position: absolute;
-  width: 1300px; /* Tăng độ rộng */
-  height: 1300px; /* Tăng độ cao */
+  width: 820px;
+  height: 820px;
   border-radius: 50%;
   transform-style: preserve-3d;
   will-change: transform;
   backface-visibility: hidden;
-  border: 2px solid rgba(0, 247, 255, 0.34);
+  border: 2.5px solid rgba(0, 247, 255, 0.55);
   box-shadow:
-    0 0 32px var(--primary-glow),
-    inset 0 0 32px var(--secondary-glow);
-  animation: spinOrbit3D 12s linear infinite; /* Quay chậm hơn chút để dễ nhìn */
+    0 0 34px var(--primary-glow),
+    inset 0 0 34px var(--secondary-glow);
+  animation: spinOrbit3D 9.5s linear infinite;
   pointer-events: none;
 }
 
 html.warp-boost .orbit-ring-outer {
-  animation-duration: 4.2s;
+  animation-duration: 4.0s;
 }
 
-/* Vòng quỹ đạo giữa (Vòng trung bình) */
-.orbit-ring-middle {
-  position: absolute;
-  width: 1000px;
-  height: 1000px;
-  border-radius: 50%;
-  transform-style: preserve-3d;
-  will-change: transform;
-  backface-visibility: hidden;
-  border: 1.5px dashed rgba(255, 215, 0, 0.42); /* Đổi màu vòng giữa thành vàng nhạt */
-  box-shadow: 0 0 26px var(--gold-glow);
-  animation: spinInnerOrbit3D 10s linear infinite reverse; /* Quay ngược chiều */
-  pointer-events: none;
-}
-
-/* Vòng quỹ đạo trong cùng (Vòng nhỏ nhất) */
+/* Inner Counter-Rotating Plasma Ring */
 .orbit-ring-inner {
   position: absolute;
-  width: 700px; /* Tăng từ 580px lên 700px */
-  height: 700px; /* Tăng từ 580px lên 700px */
+  width: 580px;
+  height: 580px;
   border-radius: 50%;
   will-change: transform;
   backface-visibility: hidden;
-  border: 1.5px dashed rgba(255, 0, 127, 0.42);
-  box-shadow: 0 0 26px var(--secondary-glow);
-  animation: spinInnerOrbit3D 14s linear infinite;
+  border: 2px dashed rgba(255, 0, 127, 0.62);
+  box-shadow: 0 0 28px var(--secondary-glow);
+  animation: spinInnerOrbit3D 13s linear infinite;
   pointer-events: none;
 }
 
-/* Cập nhật lại vị trí 3 Node vệ tinh để khớp với vòng ngoài cùng (1300px) */
+/* 3rd Tilted Holographic Halo Ring */
+.orbit-ring-halo {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+  border: 1.5px solid rgba(255, 230, 0, 0.45);
+  box-shadow: 0 0 26px rgba(255, 230, 0, 0.25);
+  animation: spinHaloOrbit3D 16s linear infinite;
+  pointer-events: none;
+}
+
 .orbit-node {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -558,18 +667,18 @@ html.warp-boost .orbit-ring-outer {
 }
 
 .orbit-node-1 {
-  left: 650px; /* Tâm trên cùng: 1300 / 2 */
+  left: 410px;
   top: 0px;
 }
 
 .orbit-node-2 {
-  left: 1212px; /* Góc dưới phải */
-  top: 975px;
+  left: 765px;
+  top: 615px;
 }
 
 .orbit-node-3 {
-  left: 88px;   /* Góc dưới trái */
-  top: 975px;
+  left: 55px;
+  top: 615px;
 }
 
 .crystal-pod {
@@ -588,30 +697,26 @@ html.warp-boost .orbit-ring-outer {
   box-shadow:
     0 0 28px var(--gold-glow),
     0 0 52px var(--primary-glow);
-  animation: counterSpinPod 12s linear infinite;
+  animation: counterSpinPod 10s linear infinite;
 }
 
 html.warp-boost .crystal-pod {
   animation-duration: 4.2s;
 }
 
-/* Center Hero Box */
+/* Center Hero Box — True Crystal-Clear Transparent Interior with Masked 360° RGB Rim */
 .hero-prism-card {
   position: relative;
   z-index: 20;
   padding: clamp(2rem, 4vw, 3.3rem) clamp(2.2rem, 5.5vw, 5.2rem);
   border-radius: 34px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), rgba(6, 3, 22, 0.84) 75%) padding-box,
-    var(--conic-prism) border-box;
-  border: 3.5px solid transparent;
-  backdrop-filter: blur(22px) saturate(200%);
-  animation: rotatePrism 2.6s linear infinite;
+  background: rgba(4, 2, 16, 0.08);
+  border: none;
+  backdrop-filter: blur(2px);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.78),
-    0 0 42px var(--primary-glow),
-    0 0 65px -10px var(--secondary-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 18px 48px rgba(0, 0, 0, 0.32),
+    0 0 34px var(--primary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -619,18 +724,33 @@ html.warp-boost .crystal-pod {
   max-width: 94vw;
 }
 
-/* Outer Halo Bloom (Pure GPU Compositor Transform/Opacity — Zero Repaint!) */
+/* Masked RGB Rim (Strictly Border-Only, 100% Transparent Center) */
+.hero-prism-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  padding: 3px;
+  background: var(--conic-prism);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotatePrism 3.2s linear infinite;
+  pointer-events: none;
+}
+
+/* Outer Halo Bloom (Lightweight Transparent Glow — Zero Occlusion) */
 .hero-prism-card::after {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -6px;
   border-radius: 40px;
-  background: linear-gradient(135deg, var(--hdr-1), var(--hdr-4), var(--hdr-3));
-  filter: blur(20px);
-  opacity: 0.42;
+  border: 2px solid rgba(0, 247, 255, 0.35);
+  box-shadow: 0 0 42px var(--primary-glow), 0 0 42px var(--secondary-glow);
+  opacity: 0.55;
   z-index: -1;
   will-change: transform, opacity;
-  animation: haloPulseGpu 2.6s ease-in-out infinite;
+  animation: haloPulseGpu 2.8s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -777,13 +897,24 @@ html.warp-boost .crystal-pod {
   overflow: hidden;
   border-radius: 16px;
   padding: 11px 0;
-  background:
-    linear-gradient(rgba(5, 3, 18, 0.84), rgba(5, 3, 18, 0.84)) padding-box,
-    var(--conic-prism) border-box;
-  border: 2px solid transparent;
-  backdrop-filter: blur(18px) saturate(180%);
+  background: rgba(4, 2, 16, 0.24);
+  border: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 18px var(--primary-glow);
+  pointer-events: none;
+}
+
+.marquee-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--conic-prism);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   animation: rotatePrism 4s linear infinite;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px var(--primary-glow);
   pointer-events: none;
 }
 
@@ -832,9 +963,9 @@ html.warp-boost .crystal-pod {
   bottom: 0;
   width: min(390px, 92vw);
   z-index: 80;
-  background: rgba(7, 4, 22, 0.92);
-  backdrop-filter: blur(22px) saturate(180%);
-  border-right: 2px solid rgba(0, 247, 255, 0.28);
+  background: rgba(7, 4, 22, 0.56);
+  backdrop-filter: blur(12px) saturate(160%);
+  border-right: 2px solid rgba(0, 247, 255, 0.35);
   box-shadow: 18px 0 60px rgba(0, 0, 0, 0.82), 0 0 35px var(--primary-glow);
   transform: translate3d(-104%, 0, 0);
   will-change: transform;
@@ -1176,12 +1307,30 @@ html.warp-boost .crystal-pod {
 
 /* Responsive Scaling & Universal Mobile GPU Fill-Rate Tuning */
 @media (max-width: 960px) {
-  .orbit-ring-outer { width: 900px; height: 900px; }
-  .orbit-ring-middle { width: 700px; height: 700px; }
-  .orbit-ring-inner { width: 500px; height: 500px; }
-  .orbit-node-1 { left: 450px; top: 0px; }
-  .orbit-node-2 { left: 840px; top: 675px; }
-  .orbit-node-3 { left: 60px; top: 675px; }
+  .orbit-ring-outer {
+    width: 660px;
+    height: 660px;
+  }
+  .orbit-ring-halo {
+    width: 570px;
+    height: 570px;
+  }
+  .orbit-ring-inner {
+    width: 490px;
+    height: 490px;
+  }
+  .orbit-node-1 {
+    left: 330px;
+    top: 0px;
+  }
+  .orbit-node-2 {
+    left: 616px;
+    top: 495px;
+  }
+  .orbit-node-3 {
+    left: 44px;
+    top: 495px;
+  }
   .crystal-pod {
     width: 68px;
     height: 68px;
@@ -1210,12 +1359,30 @@ html.warp-boost .crystal-pod {
 }
 
 @media (max-width: 620px) {
-  .orbit-ring-outer { width: 450px; height: 450px; }
-  .orbit-ring-middle { width: 350px; height: 350px; }
-  .orbit-ring-inner { width: 250px; height: 250px; }
-  .orbit-node-1 { left: 225px; top: 0px; }
-  .orbit-node-2 { left: 420px; top: 337px; }
-  .orbit-node-3 { left: 30px; top: 337px; }
+  .orbit-ring-outer {
+    width: 390px;
+    height: 390px;
+  }
+  .orbit-ring-halo {
+    width: 335px;
+    height: 335px;
+  }
+  .orbit-ring-inner {
+    width: 280px;
+    height: 280px;
+  }
+  .orbit-node-1 {
+    left: 195px;
+    top: 0px;
+  }
+  .orbit-node-2 {
+    left: 364px;
+    top: 292px;
+  }
+  .orbit-node-3 {
+    left: 26px;
+    top: 292px;
+  }
   .crystal-pod {
     width: 50px;
     height: 50px;
@@ -1252,6 +1419,11 @@ html.warp-boost .crystal-pod {
     </button>
 
     <div class="hud-right-cluster hud-interactive">
+      <button type="button" id="bgm-toggle-btn" class="music-pill-btn" aria-pressed="false" title="Bật / Tắt nhạc nền">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="bgm-label">🎵 Nhạc Nền</span>
+      </button>
+
       <div class="badge-2k-hdr" title="Đồ họa 2K HDR tối ưu GPU 144 FPS trên mọi thiết bị">
         <span class="live-dot"></span>
         <span id="fps-live-readout">144 FPS • 2K HDR</span>
@@ -1267,10 +1439,13 @@ html.warp-boost .crystal-pod {
     </div>
   </header>
 
+  <!-- Background Music Player (User's Uploaded Track) -->
+  <audio id="bgm-player" src="bgm.mp3" loop preload="auto"></audio>
+
   <!-- 4. 3D Holographic Orbit Scene & Centerpiece -->
   <main class="scene-3d">
+    <div class="orbit-ring-halo" aria-hidden="true"></div>
     <div class="orbit-ring-inner" aria-hidden="true"></div>
-    <div class="orbit-ring-middle" aria-hidden="true"></div>
 
     <div class="orbit-ring-outer" aria-hidden="true">
       <div class="orbit-node orbit-node-1">
@@ -2108,9 +2283,66 @@ html.warp-boost .crystal-pod {
 
   const gradeButtons = document.querySelectorAll("[data-grade]");
   const warp3dBtn = document.getElementById("warp-3d-btn");
+  const bgmPlayer = document.getElementById("bgm-player");
+  const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
+  const bgmLabel = document.getElementById("bgm-label");
   const toastPill = document.getElementById("toast-pill");
 
   let toastTimer = null;
+  let userMutedBgm = false;
+
+  function updateBgmUI(playing) {
+    if (!bgmToggleBtn || !bgmLabel) return;
+    bgmToggleBtn.classList.toggle("is-playing", playing);
+    bgmToggleBtn.setAttribute("aria-pressed", String(playing));
+    bgmLabel.textContent = playing ? "🎵 Đang Phát Nhạc" : "🔇 Bật Nhạc Nền";
+  }
+
+  async function tryStartBgm(fromGesture) {
+    if (!bgmPlayer || userMutedBgm) return;
+    if (!bgmPlayer.paused) {
+      updateBgmUI(true);
+      return;
+    }
+    try {
+      bgmPlayer.volume = 0.65;
+      await bgmPlayer.play();
+      updateBgmUI(true);
+      if (fromGesture) {
+        showToast("🎵 Đang phát nhạc nền cho anh yêu!");
+      }
+    } catch (_err) {
+      updateBgmUI(false);
+    }
+  }
+
+  if (bgmToggleBtn && bgmPlayer) {
+    bgmToggleBtn.addEventListener("click", async () => {
+      if (bgmPlayer.paused) {
+        userMutedBgm = false;
+        await tryStartBgm(true);
+      } else {
+        userMutedBgm = true;
+        bgmPlayer.pause();
+        updateBgmUI(false);
+        showToast("🔇 Đã tạm tắt nhạc nền");
+      }
+    });
+  }
+
+  // Attempt autoplay immediately & unlock cleanly on first user interaction
+  tryStartBgm(false);
+  ["pointerdown", "keydown"].forEach((evName) => {
+    window.addEventListener(
+      evName,
+      () => {
+        if (!userMutedBgm && bgmPlayer && bgmPlayer.paused) {
+          tryStartBgm(false);
+        }
+      },
+      { once: true, passive: true }
+    );
+  });
 
   function showToast(message) {
     if (!toastPill) return;
